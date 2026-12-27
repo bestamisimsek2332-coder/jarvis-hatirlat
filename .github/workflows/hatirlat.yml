@@ -11,8 +11,8 @@ jobs:
     steps:
       - name: Tarih kontrolu
         run: |
-          if [ "$(date -u +%Y-%m-%d)" \> "2026-01-07" ]; then
-            echo "Bitis tarihi gecti, iptal ediliyor."
+          if [ "$(date -u +%Y%m%d)" -gt "20270107" ]; then
+            echo "7 Ocak 2027 gecti, durduruluyor."
             exit 1
           fi
 
