@@ -1,0 +1,18 @@
+name: Jarvis 18:40 Hatirlatma
+
+on:
+  schedule:
+    - cron: '40 15 * * *'
+  workflow_dispatch:
+
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ntfy'ye bildirim gonder
+        run: |
+          curl -X POST "https://ntfy.adminforge.de/benim_jarvisim" \
+            -H "Title: Jarvis Hatirlatma" \
+            -H "Priority: 5" \
+            -H "Tags: alarm_clock" \
+            -d "Saat 18:40! Hatirlatma."
