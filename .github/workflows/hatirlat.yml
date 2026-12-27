@@ -9,6 +9,13 @@ jobs:
   bildir:
     runs-on: ubuntu-latest
     steps:
+      - name: Tarih kontrolu
+        run: |
+          if [ "$(date -u +%Y-%m-%d)" \> "2026-01-07" ]; then
+            echo "Bitis tarihi gecti, iptal ediliyor."
+            exit 1
+          fi
+
       - name: Ntfy'ye bildirim gonder
         run: |
           curl -X POST "https://ntfy.adminforge.de/benim_jarvisim" \
